@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment - ArtCart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Prettify your site: Google Fonts + Font Awesome + Animate.css -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+
+<style>
+  * {
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease-in-out;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: linear-gradient(to right, #f9f9f9, #ffffff);
+    color: #333;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background: #2c3e50;
+    color: white;
+    padding: 2rem 1rem;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  h1, h2, h3 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  a {
+    text-decoration: none;
+    color: #3498db;
+  }
+
+  a:hover, button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+</style>
+
+  <style>
+    body { font-family: 'Segoe UI'; background: #f2f2f2; padding: 2rem; }
+    .container { max-width: 500px; margin: auto; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    h2 { margin-bottom: 1rem; }
+    label { display: block; margin: 1rem 0 0.3rem; }
+    input, select {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 1.5rem;
+      padding: 0.8rem;
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Checkout</h2>
+    <p id="amount"></p>
+
+    <label for="method">Payment Method:</label>
+    <select id="method" onchange="toggleMethod()">
+      <option value="card">Credit/Debit Card</option>
+      <option value="upi">UPI</option>
+    </select>
+
+    <div id="card-section">
+      <label>Card Number:</label>
+      <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+
+      <label>Expiry Date:</label>
+      <input type="month" id="expiry">
+
+      <label>CVV:</label>
+      <input type="text" id="cvv" placeholder="123">
+    </div>
+
+    <div id="upi-section" style="display: none;">
+      <label>UPI ID:</label>
+      <input type="text" id="upi-id" placeholder="you@upi">
+    </div>
+
+    <button onclick="submitPayment()">Pay Now</button>
+  </div>
+
+  <script>
+    if (localStorage.getItem('loggedIn') !== 'true') {
+      alert("Please login to pay.");
+      window.location.href = "login.html";
+    }
+
+    function toggleMethod() {
+      const method = document.getElementById("method").value;
+      document.getElementById("card-section").style.display = method === 'card' ? 'block' : 'none';
+      document.getElementById("upi-section").style.display = method === 'upi' ? 'block' : 'none';
+    }
+
+    const products = {
+      1: { name: "Sunset Canvas", price: 3500 },
+      2: { name: "Mountain Scene", price: 2800 },
+      3: { name: "Charcoal Face", price: 900 },
+      4: { name: "Woven Basket", price: 1100 }
+    };
+
+    const cartItems = JSON.parse(localStorage.getItem("cart")) || [];
+    let total = 0;
+    cartItems.forEach(id => {
+      const item = products[id];
+      if (item) total += item.price;
+    });
+    document.getElementById("amount").innerText = `Total Amount: ₹${total}`;
+
+    function submitPayment() {
+      const method = document.getElementById("method").value;
+
+      if (method === "card") {
+        if (!document.getElementById("card-number").value.trim() ||
+            !document.getElementById("expiry").value.trim() ||
+            !document.getElementById("cvv").value.trim()) {
+          alert("Please fill in all card details.");
+          return;
+        }
+      } else {
+        if (!document.getElementById("upi-id").value.trim()) {
+          alert("Please enter your UPI ID.");
+          return;
+        }
+      }
+
+      alert("✅ Payment successful!");
+      localStorage.removeItem("cart");
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>

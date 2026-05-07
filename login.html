@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Prettify your site: Google Fonts + Font Awesome + Animate.css -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+
+<style>
+  * {
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease-in-out;
+  }
+
+  body {
+    background: linear-gradient(to right, #f9f9f9, #ffffff);
+    color: #333;
+  }
+
+  h1, h2, h3 {
+    font-weight: 600;
+    color: #2c3e50;
+  }
+
+  a {
+    text-decoration: none;
+    color: #3498db;
+  }
+
+  button:hover, a:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+</style>
+
+  <title>Login - ArtCart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body { font-family: 'Segoe UI'; background: #f2f2f2; padding: 2rem; }
+    .form { max-width: 400px; margin: auto; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    input { width: 100%; padding: 0.8rem; margin: 0.8rem 0; border: 1px solid #ccc; border-radius: 6px; }
+    button { padding: 0.7rem 1.5rem; background: #3498db; color: white; border: none; border-radius: 6px; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="form">
+    <h2>Login</h2>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button onclick="login()">Login</button>
+    <p>Don't have an account? <a href="signup.html">Sign up here</a>.</p>
+  </div>
+
+  <script>
+    function login() {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      const user = JSON.parse(localStorage.getItem('user'));
+
+      if (!user || user.email !== email || user.password !== password) {
+        alert("Invalid credentials.");
+        return;
+      }
+
+      localStorage.setItem('loggedIn', 'true');
+      alert("Login successful!");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

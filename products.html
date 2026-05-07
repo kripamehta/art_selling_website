@@ -1,0 +1,131 @@
+<!-- products.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- Prettify your site: Google Fonts + Font Awesome + Animate.css -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+
+<style>
+  * {
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease-in-out;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: linear-gradient(to right, #f9f9f9, #ffffff);
+    color: #333;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background: #2c3e50;
+    color: white;
+    padding: 2rem 1rem;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  h1, h2, h3 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  a {
+    text-decoration: none;
+    color: #3498db;
+  }
+
+  a:hover, button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+</style>
+
+  <title>Products - ArtCart</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+    }
+    header {
+      background: #34495e;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+    .product {
+      background: white;
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .product img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+    .product h3 {
+      margin: 0.5rem 0;
+    }
+    .product a {
+      text-decoration: none;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="category-title">Category</h1>
+  </header>
+
+  <div class="products" id="product-list">
+    <!-- Products injected via JS -->
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const category = urlParams.get('category');
+    document.getElementById('category-title').innerText = category ? category.toUpperCase() : 'All Art';
+
+    const productList = document.getElementById("product-list");
+    const products = {
+      paintings: [
+        { name: "Sunset Canvas", image: "c:\Users\mkrip\OneDrive\Desktop\SDF\61N0lJf1T9L._AC_UF1000,1000_QL80_.jpg", id: 1 },
+        { name: "Mountain Scene", image: "https://via.placeholder.com/200", id: 2 }
+      ],
+      sketches: [
+        { name: "Charcoal Face", image: "https://via.placeholder.com/200", id: 3 }
+      ],
+      crafts: [
+        { name: "Woven Basket", image: "https://via.placeholder.com/200", id: 4 }
+      ]
+    };
+
+    if (category && products[category]) {
+      products[category].forEach(p => {
+        productList.innerHTML += `
+          <div class="product">
+            <a href="product.html?id=${p.id}">
+              <img src="${p.image}" alt="${p.name}">
+              <h3>${p.name}</h3>
+            </a>
+          </div>
+        `;
+      });
+    }
+  </script>
+</body>
+</html>

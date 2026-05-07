@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ArtCart - Home</title>
+  <!-- Prettify your site: Google Fonts + Font Awesome + Animate.css -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+
+<style>
+  * {
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease-in-out;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: linear-gradient(to right, #f9f9f9, #ffffff);
+    color: #333;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background: #2c3e50;
+    color: white;
+    padding: 2rem 1rem;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  h1, h2, h3 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  a {
+    text-decoration: none;
+    color: #3498db;
+  }
+
+  a:hover, button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+</style>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+    }
+    .logout-btn {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .categories {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 3rem 1rem;
+    }
+    .category {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+      text-decoration: none;
+      color: #2c3e50;
+      font-weight: bold;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+      min-width: 150px;
+    }
+    .category:hover {
+      transform: scale(1.05);
+      background: #e6f0ff;
+    }
+    footer {
+      background: #2c3e50;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 4rem;
+    }
+    .about {
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+    .search-container {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+.search-container input {
+  width: 60%;
+  padding: 0.8rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ArtCart</h1>
+  <button class="logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<div class="search-container">
+  <form onsubmit="return handleSearch(event)">
+    <input type="text" id="searchInput" placeholder="Search for art, artists, or categories...">
+  </form>
+</div>
+
+
+<div class="categories">
+  <a href="products.html?category=paintings" class="category">Paintings</a>
+  <a href="products.html?category=sketches" class="category">Sketches</a>
+  <a href="products.html?category=crafts" class="category">Crafts</a>
+</div>
+
+  
+
+
+
+  <footer>
+    <div class="about">
+      <h2>About Us</h2>
+      <p>
+        ArtCart is an online marketplace dedicated to connecting talented artists with passionate art lovers.
+        We offer a wide range of handmade and original artworks, including paintings, sketches, and crafts.
+        Our mission is to empower local creators, provide unique and personalized art experiences,
+        and make the art buying process seamless and enjoyable for everyone. Whether you’re browsing or
+        commissioning custom art, ArtCart ensures authenticity, creativity, and direct engagement between artists and buyers.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    if (localStorage.getItem('loggedIn') !== 'true') {
+      alert("Please login first.");
+      window.location.href = "login.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedIn");
+      alert("You have been logged out.");
+      window.location.href = "login.html";
+    }
+  </script>
+  <script>
+  function logout() {
+    localStorage.removeItem("loggedIn");
+    alert("You have been logged out.");
+    window.location.href = "login.html";
+  }
+
+  function handleSearch(e) {
+    e.preventDefault();
+    const query = document.getElementById("searchInput").value.toLowerCase().trim();
+
+    if (query.includes("paint")) {
+      window.location.href = "products.html?category=paintings";
+    } else if (query.includes("sketch")) {
+      window.location.href = "products.html?category=sketches";
+    } else if (query.includes("craft")) {
+      window.location.href = "products.html?category=crafts";
+    } else {
+      alert("No matching category found. Try 'Paintings', 'Sketches', or 'Crafts'.");
+    }
+
+    return false;
+  }
+</script>
+
+
+</body>
+</html>

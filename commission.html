@@ -1,0 +1,75 @@
+<!-- commission.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Commission Request - ArtCart</title>
+  <!-- Prettify your site: Google Fonts + Font Awesome + Animate.css -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+
+<style>
+  * {
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease-in-out;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: linear-gradient(to right, #f9f9f9, #ffffff);
+    color: #333;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background: #2c3e50;
+    color: white;
+    padding: 2rem 1rem;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  h1, h2, h3 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  a {
+    text-decoration: none;
+    color: #3498db;
+  }
+
+  a:hover, button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+</style>
+
+  <style>
+    body { font-family: 'Segoe UI'; padding: 2rem; background: #f0f0f0; }
+    .form { background: white; padding: 2rem; border-radius: 10px; max-width: 600px; margin: auto; }
+    textarea { width: 100%; height: 100px; margin-top: 1rem; }
+    button { margin-top: 1rem; padding: 0.5rem 1rem; }
+  </style>
+</head>
+<body>
+  <div class="form">
+    <h2>Commission Request</h2>
+    <p id="seller-name"></p>
+    <textarea placeholder="Describe your custom art request..."></textarea><br>
+    <button onclick="submitRequest()">Submit</button>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const seller = urlParams.get('seller');
+    document.getElementById("seller-name").innerText = seller ? `To: ${seller}` : "To: Unknown Seller";
+
+    function submitRequest() {
+      alert("Your commission request has been sent to " + (seller || "the seller") + "!");
+    }
+  </script>
+</body>
+</html>

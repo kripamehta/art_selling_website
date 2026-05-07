@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Cart - ArtCart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Prettify your site: Google Fonts + Font Awesome + Animate.css -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+
+<style>
+  * {
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease-in-out;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: linear-gradient(to right, #f9f9f9, #ffffff);
+    color: #333;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background: #2c3e50;
+    color: white;
+    padding: 2rem 1rem;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  h1, h2, h3 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  a {
+    text-decoration: none;
+    color: #3498db;
+  }
+
+  a:hover, button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+</style>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f2f2f2;
+      padding: 2rem;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .cart-item {
+      background: white;
+      padding: 1.2rem;
+      border-radius: 10px;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .cart-item h3 {
+      margin: 0 0 0.5rem 0;
+    }
+    .price {
+      color: #e74c3c;
+      font-weight: bold;
+    }
+    .total {
+      font-size: 1.2rem;
+      margin-top: 1.5rem;
+      text-align: right;
+      font-weight: bold;
+    }
+    .actions {
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .actions button, .actions a button {
+      padding: 0.8rem 2rem;
+      margin: 0.5rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .checkout {
+      background-color: #27ae60;
+      color: white;
+    }
+    .clear {
+      background-color: #e74c3c;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Your Cart</h1>
+  <div id="cart-items"></div>
+  <div class="total" id="total-price"></div>
+
+  <div class="actions" id="action-buttons" style="display: none;">
+    <a href="payment.html"><button class="checkout">Proceed to Checkout</button></a>
+    <button class="clear" onclick="clearCart()">Clear Cart</button>
+  </div>
+
+  <script>
+    //  Redirect to login if user not logged in
+    if (localStorage.getItem('loggedIn') !== 'true') {
+      alert("Please login to view your cart.");
+      window.location.href = "login.html";
+    }
+
+    const products = {
+      1: { name: "Sunset Canvas", price: 3500 },
+      2: { name: "Mountain Scene", price: 2800 },
+      3: { name: "Charcoal Face", price: 900 },
+      4: { name: "Woven Basket", price: 1100 }
+    };
+
+    const cartItems = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartContainer = document.getElementById("cart-items");
+    const totalDisplay = document.getElementById("total-price");
+    const actionButtons = document.getElementById("action-buttons");
+
+    let total = 0;
+
+    if (cartItems.length === 0) {
+      cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+      actionButtons.style.display = "none";
+    } else {
+      cartItems.forEach(id => {
+        const item = products[id];
+        if (item) {
+          total += item.price;
+          cartContainer.innerHTML += `
+            <div class="cart-item">
+              <h3>${item.name}</h3>
+              <p class="price">₹${item.price}</p>
+            </div>
+          `;
+        }
+      });
+      totalDisplay.innerText = `Total: ₹${total}`;
+      actionButtons.style.display = "block"; // ✅ Make checkout button visible now
+    }
+
+    function clearCart() {
+      if (confirm("Clear your cart?")) {
+        localStorage.removeItem("cart");
+        location.reload();
+      }
+    }
+  </script>
+
+</body>
+</html>
